@@ -1,6 +1,6 @@
 ﻿using MaxVerse.API.Models.Base;
 
-namespace MaxVerse.API.Models.Order;
+namespace MaxVerse.API.Models.Orders;
 
 public class OrderStatus : BaseEntity
 {

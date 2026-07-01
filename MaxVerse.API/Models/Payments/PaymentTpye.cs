@@ -1,7 +1,7 @@
 ﻿using MaxVerse.API.Models.Base;
 using System.ComponentModel.DataAnnotations;
 
-namespace MaxVerse.API.Models.Payment;
+namespace MaxVerse.API.Models.Payments;
 
 public class PaymentType : BaseEntity
 {

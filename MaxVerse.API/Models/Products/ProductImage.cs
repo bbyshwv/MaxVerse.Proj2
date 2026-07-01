@@ -1,6 +1,6 @@
 ﻿using MaxVerse.API.Models.Base;
 
-namespace MaxVerse.API.Models.Product;
+namespace MaxVerse.API.Models.Products;
 
 public class ProductImage : BaseEntity
 {

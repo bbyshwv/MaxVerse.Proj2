@@ -1,8 +1,8 @@
 ﻿using MaxVerse.API.Models.Base;
-using MaxVerse.API.Models.Product;
+using MaxVerse.API.Models.Products;
 using MaxVerse.API.Models.Users;
 
-namespace MaxVerse.API.Models.Order;
+namespace MaxVerse.API.Models.Orders;
 
 public class UserReview : BaseEntity
 {

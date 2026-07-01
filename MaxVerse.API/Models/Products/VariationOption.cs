@@ -1,7 +1,7 @@
 ﻿using MaxVerse.API.Models.Base;
 using System.ComponentModel.DataAnnotations;
 
-namespace MaxVerse.API.Models.Product;
+namespace MaxVerse.API.Models.Products;
 
 public class VariationOption : BaseEntity
 {

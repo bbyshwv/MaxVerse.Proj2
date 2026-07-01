@@ -1,4 +1,4 @@
-﻿namespace MaxVerse.API.Models.Product;
+﻿namespace MaxVerse.API.Models.Products;
 
 public class ProductConfiguration
 {

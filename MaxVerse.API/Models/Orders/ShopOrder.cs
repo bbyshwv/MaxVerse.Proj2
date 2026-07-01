@@ -1,8 +1,9 @@
 ﻿using MaxVerse.API.Models.Base;
-using MaxVerse.API.Models.Payment;
+using MaxVerse.API.Models.Payments;
 using MaxVerse.API.Models.Users;
+using MaxVerse.API.Models.Promotions;
 
-namespace MaxVerse.API.Models.Order;
+namespace MaxVerse.API.Models.Orders;
 
 public class ShopOrder : BaseEntity
 {
@@ -29,12 +30,15 @@ public class ShopOrder : BaseEntity
     public decimal DiscountAmount { get; set; }
 
     public decimal TotalAmount { get; set; }
+    public int? VoucherId { get; set; }
 
     public string? Note { get; set; }
 
     //----------------Navigation----------------
 
     public User User { get; set; } = null!;
+
+    public Voucher? Voucher { get; set; }
 
     public Address ShippingAddress { get; set; } = null!;
 

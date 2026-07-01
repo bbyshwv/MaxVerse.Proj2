@@ -46,7 +46,7 @@ namespace MaxVerse.API.Migrations
                     b.ToTable("Countries");
                 });
 
-            modelBuilder.Entity("MaxVerse.API.Models.Order.OrderLine", b =>
+            modelBuilder.Entity("MaxVerse.API.Models.Orders.OrderLine", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -93,7 +93,7 @@ namespace MaxVerse.API.Migrations
                     b.ToTable("OrderLines");
                 });
 
-            modelBuilder.Entity("MaxVerse.API.Models.Order.OrderStatus", b =>
+            modelBuilder.Entity("MaxVerse.API.Models.Orders.OrderStatus", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -119,7 +119,7 @@ namespace MaxVerse.API.Migrations
                     b.ToTable("OrderStatuses");
                 });
 
-            modelBuilder.Entity("MaxVerse.API.Models.Order.ShippingMethod", b =>
+            modelBuilder.Entity("MaxVerse.API.Models.Orders.ShippingMethod", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -146,7 +146,7 @@ namespace MaxVerse.API.Migrations
                     b.ToTable("ShippingMethods");
                 });
 
-            modelBuilder.Entity("MaxVerse.API.Models.Order.ShopOrder", b =>
+            modelBuilder.Entity("MaxVerse.API.Models.Orders.ShopOrder", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -206,6 +206,9 @@ namespace MaxVerse.API.Migrations
                     b.Property<int>("UserId")
                         .HasColumnType("int");
 
+                    b.Property<int?>("VoucherId")
+                        .HasColumnType("int");
+
                     b.HasKey("Id");
 
                     b.HasIndex("OrderStatusId");
@@ -218,10 +221,12 @@ namespace MaxVerse.API.Migrations
 
                     b.HasIndex("UserId");
 
+                    b.HasIndex("VoucherId");
+
                     b.ToTable("ShopOrders");
                 });
 
-            modelBuilder.Entity("MaxVerse.API.Models.Order.ShoppingCart", b =>
+            modelBuilder.Entity("MaxVerse.API.Models.Orders.ShoppingCart", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -246,7 +251,7 @@ namespace MaxVerse.API.Migrations
                     b.ToTable("ShoppingCarts");
                 });
 
-            modelBuilder.Entity("MaxVerse.API.Models.Order.ShoppingCartItem", b =>
+            modelBuilder.Entity("MaxVerse.API.Models.Orders.ShoppingCartItem", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -278,7 +283,7 @@ namespace MaxVerse.API.Migrations
                     b.ToTable("ShoppingCartItems");
                 });
 
-            modelBuilder.Entity("MaxVerse.API.Models.Order.UserReview", b =>
+            modelBuilder.Entity("MaxVerse.API.Models.Orders.UserReview", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -316,7 +321,7 @@ namespace MaxVerse.API.Migrations
                     b.ToTable("UserReviews");
                 });
 
-            modelBuilder.Entity("MaxVerse.API.Models.Payment.PaymentType", b =>
+            modelBuilder.Entity("MaxVerse.API.Models.Payments.PaymentType", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -343,7 +348,7 @@ namespace MaxVerse.API.Migrations
                     b.ToTable("PaymentTypes");
                 });
 
-            modelBuilder.Entity("MaxVerse.API.Models.Payment.UserPaymentMethod", b =>
+            modelBuilder.Entity("MaxVerse.API.Models.Payments.UserPaymentMethod", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -384,7 +389,7 @@ namespace MaxVerse.API.Migrations
                     b.ToTable("UserPaymentMethods");
                 });
 
-            modelBuilder.Entity("MaxVerse.API.Models.Product.Brand", b =>
+            modelBuilder.Entity("MaxVerse.API.Models.Products.Brand", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -417,7 +422,7 @@ namespace MaxVerse.API.Migrations
                     b.ToTable("Brands");
                 });
 
-            modelBuilder.Entity("MaxVerse.API.Models.Product.Product", b =>
+            modelBuilder.Entity("MaxVerse.API.Models.Products.Product", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -460,7 +465,7 @@ namespace MaxVerse.API.Migrations
                     b.ToTable("Products");
                 });
 
-            modelBuilder.Entity("MaxVerse.API.Models.Product.ProductCategory", b =>
+            modelBuilder.Entity("MaxVerse.API.Models.Products.ProductCategory", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -492,7 +497,7 @@ namespace MaxVerse.API.Migrations
                     b.ToTable("ProductCategories");
                 });
 
-            modelBuilder.Entity("MaxVerse.API.Models.Product.ProductConfiguration", b =>
+            modelBuilder.Entity("MaxVerse.API.Models.Products.ProductConfiguration", b =>
                 {
                     b.Property<int>("ProductItemId")
                         .HasColumnType("int");
@@ -507,7 +512,7 @@ namespace MaxVerse.API.Migrations
                     b.ToTable("ProductConfigurations");
                 });
 
-            modelBuilder.Entity("MaxVerse.API.Models.Product.ProductImage", b =>
+            modelBuilder.Entity("MaxVerse.API.Models.Products.ProductImage", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -538,7 +543,7 @@ namespace MaxVerse.API.Migrations
                     b.ToTable("ProductImages");
                 });
 
-            modelBuilder.Entity("MaxVerse.API.Models.Product.ProductItem", b =>
+            modelBuilder.Entity("MaxVerse.API.Models.Products.ProductItem", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -588,7 +593,7 @@ namespace MaxVerse.API.Migrations
                     b.ToTable("ProductItems");
                 });
 
-            modelBuilder.Entity("MaxVerse.API.Models.Product.Variation", b =>
+            modelBuilder.Entity("MaxVerse.API.Models.Products.Variation", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -617,7 +622,7 @@ namespace MaxVerse.API.Migrations
                     b.ToTable("Variations");
                 });
 
-            modelBuilder.Entity("MaxVerse.API.Models.Product.VariationOption", b =>
+            modelBuilder.Entity("MaxVerse.API.Models.Products.VariationOption", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -644,6 +649,223 @@ namespace MaxVerse.API.Migrations
                     b.HasIndex("VariationId");
 
                     b.ToTable("VariationOptions");
+                });
+
+            modelBuilder.Entity("MaxVerse.API.Models.Promotions.Promotion", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<int>("DiscountType")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("DiscountValue")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<DateTime>("EndDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<int>("Priority")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("StartDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Promotions");
+                });
+
+            modelBuilder.Entity("MaxVerse.API.Models.Promotions.PromotionBrand", b =>
+                {
+                    b.Property<int>("PromotionId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("BrandId")
+                        .HasColumnType("int");
+
+                    b.HasKey("PromotionId", "BrandId");
+
+                    b.HasIndex("BrandId");
+
+                    b.ToTable("PromotionBrands");
+                });
+
+            modelBuilder.Entity("MaxVerse.API.Models.Promotions.PromotionCategory", b =>
+                {
+                    b.Property<int>("PromotionId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("CategoryId")
+                        .HasColumnType("int");
+
+                    b.HasKey("PromotionId", "CategoryId");
+
+                    b.HasIndex("CategoryId");
+
+                    b.ToTable("PromotionCategories");
+                });
+
+            modelBuilder.Entity("MaxVerse.API.Models.Promotions.PromotionProduct", b =>
+                {
+                    b.Property<int>("PromotionId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("ProductId")
+                        .HasColumnType("int");
+
+                    b.HasKey("PromotionId", "ProductId");
+
+                    b.HasIndex("ProductId");
+
+                    b.ToTable("PromotionProducts");
+                });
+
+            modelBuilder.Entity("MaxVerse.API.Models.Promotions.UserVoucher", b =>
+                {
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("VoucherId")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsUsed")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime?>("UsedAt")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("UserId", "VoucherId");
+
+                    b.HasIndex("VoucherId");
+
+                    b.ToTable("UserVouchers");
+                });
+
+            modelBuilder.Entity("MaxVerse.API.Models.Promotions.Voucher", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<int>("DiscountType")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("DiscountValue")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<DateTime>("EndDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<decimal?>("MaximumDiscount")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal>("MinimumOrderAmount")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<DateTime>("StartDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("UsageLimit")
+                        .HasColumnType("int");
+
+                    b.Property<int>("UsedCount")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Code")
+                        .IsUnique();
+
+                    b.ToTable("Vouchers");
+                });
+
+            modelBuilder.Entity("MaxVerse.API.Models.Promotions.VoucherUsage", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<decimal>("DiscountAmount")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<int>("OrderId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("VoucherId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("OrderId");
+
+                    b.HasIndex("UserId");
+
+                    b.HasIndex("VoucherId");
+
+                    b.ToTable("VoucherUsages");
                 });
 
             modelBuilder.Entity("MaxVerse.API.Models.Users.Address", b =>
@@ -853,15 +1075,15 @@ namespace MaxVerse.API.Migrations
                     b.ToTable("UserAddresses");
                 });
 
-            modelBuilder.Entity("MaxVerse.API.Models.Order.OrderLine", b =>
+            modelBuilder.Entity("MaxVerse.API.Models.Orders.OrderLine", b =>
                 {
-                    b.HasOne("MaxVerse.API.Models.Order.ShopOrder", "Order")
+                    b.HasOne("MaxVerse.API.Models.Orders.ShopOrder", "Order")
                         .WithMany("OrderLines")
                         .HasForeignKey("OrderId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("MaxVerse.API.Models.Product.ProductItem", "ProductItem")
+                    b.HasOne("MaxVerse.API.Models.Products.ProductItem", "ProductItem")
                         .WithMany()
                         .HasForeignKey("ProductItemId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -872,15 +1094,15 @@ namespace MaxVerse.API.Migrations
                     b.Navigation("ProductItem");
                 });
 
-            modelBuilder.Entity("MaxVerse.API.Models.Order.ShopOrder", b =>
+            modelBuilder.Entity("MaxVerse.API.Models.Orders.ShopOrder", b =>
                 {
-                    b.HasOne("MaxVerse.API.Models.Order.OrderStatus", "OrderStatus")
+                    b.HasOne("MaxVerse.API.Models.Orders.OrderStatus", "OrderStatus")
                         .WithMany("Orders")
                         .HasForeignKey("OrderStatusId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("MaxVerse.API.Models.Payment.UserPaymentMethod", "PaymentMethod")
+                    b.HasOne("MaxVerse.API.Models.Payments.UserPaymentMethod", "PaymentMethod")
                         .WithMany("Orders")
                         .HasForeignKey("PaymentMethodId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -892,7 +1114,7 @@ namespace MaxVerse.API.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("MaxVerse.API.Models.Order.ShippingMethod", "ShippingMethod")
+                    b.HasOne("MaxVerse.API.Models.Orders.ShippingMethod", "ShippingMethod")
                         .WithMany("Orders")
                         .HasForeignKey("ShippingMethodId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -904,6 +1126,11 @@ namespace MaxVerse.API.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
+                    b.HasOne("MaxVerse.API.Models.Promotions.Voucher", "Voucher")
+                        .WithMany("Orders")
+                        .HasForeignKey("VoucherId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
                     b.Navigation("OrderStatus");
 
                     b.Navigation("PaymentMethod");
@@ -913,28 +1140,30 @@ namespace MaxVerse.API.Migrations
                     b.Navigation("ShippingMethod");
 
                     b.Navigation("User");
+
+                    b.Navigation("Voucher");
                 });
 
-            modelBuilder.Entity("MaxVerse.API.Models.Order.ShoppingCart", b =>
+            modelBuilder.Entity("MaxVerse.API.Models.Orders.ShoppingCart", b =>
                 {
                     b.HasOne("MaxVerse.API.Models.Users.User", "User")
                         .WithOne("ShoppingCart")
-                        .HasForeignKey("MaxVerse.API.Models.Order.ShoppingCart", "UserId")
+                        .HasForeignKey("MaxVerse.API.Models.Orders.ShoppingCart", "UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.Navigation("User");
                 });
 
-            modelBuilder.Entity("MaxVerse.API.Models.Order.ShoppingCartItem", b =>
+            modelBuilder.Entity("MaxVerse.API.Models.Orders.ShoppingCartItem", b =>
                 {
-                    b.HasOne("MaxVerse.API.Models.Order.ShoppingCart", "Cart")
+                    b.HasOne("MaxVerse.API.Models.Orders.ShoppingCart", "Cart")
                         .WithMany("Items")
                         .HasForeignKey("CartId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("MaxVerse.API.Models.Product.ProductItem", "ProductItem")
+                    b.HasOne("MaxVerse.API.Models.Products.ProductItem", "ProductItem")
                         .WithMany()
                         .HasForeignKey("ProductItemId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -945,9 +1174,9 @@ namespace MaxVerse.API.Migrations
                     b.Navigation("ProductItem");
                 });
 
-            modelBuilder.Entity("MaxVerse.API.Models.Order.UserReview", b =>
+            modelBuilder.Entity("MaxVerse.API.Models.Orders.UserReview", b =>
                 {
-                    b.HasOne("MaxVerse.API.Models.Product.ProductItem", "ProductItem")
+                    b.HasOne("MaxVerse.API.Models.Products.ProductItem", "ProductItem")
                         .WithMany()
                         .HasForeignKey("ProductItemId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -964,9 +1193,9 @@ namespace MaxVerse.API.Migrations
                     b.Navigation("User");
                 });
 
-            modelBuilder.Entity("MaxVerse.API.Models.Payment.UserPaymentMethod", b =>
+            modelBuilder.Entity("MaxVerse.API.Models.Payments.UserPaymentMethod", b =>
                 {
-                    b.HasOne("MaxVerse.API.Models.Payment.PaymentType", "PaymentType")
+                    b.HasOne("MaxVerse.API.Models.Payments.PaymentType", "PaymentType")
                         .WithMany("PaymentMethods")
                         .HasForeignKey("PaymentTypeId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -983,15 +1212,15 @@ namespace MaxVerse.API.Migrations
                     b.Navigation("User");
                 });
 
-            modelBuilder.Entity("MaxVerse.API.Models.Product.Product", b =>
+            modelBuilder.Entity("MaxVerse.API.Models.Products.Product", b =>
                 {
-                    b.HasOne("MaxVerse.API.Models.Product.Brand", "Brand")
+                    b.HasOne("MaxVerse.API.Models.Products.Brand", "Brand")
                         .WithMany("Products")
                         .HasForeignKey("BrandId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("MaxVerse.API.Models.Product.ProductCategory", "Category")
+                    b.HasOne("MaxVerse.API.Models.Products.ProductCategory", "Category")
                         .WithMany("Products")
                         .HasForeignKey("CategoryId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -1002,9 +1231,9 @@ namespace MaxVerse.API.Migrations
                     b.Navigation("Category");
                 });
 
-            modelBuilder.Entity("MaxVerse.API.Models.Product.ProductCategory", b =>
+            modelBuilder.Entity("MaxVerse.API.Models.Products.ProductCategory", b =>
                 {
-                    b.HasOne("MaxVerse.API.Models.Product.ProductCategory", "ParentCategory")
+                    b.HasOne("MaxVerse.API.Models.Products.ProductCategory", "ParentCategory")
                         .WithMany("Children")
                         .HasForeignKey("ParentCategoryId")
                         .OnDelete(DeleteBehavior.Restrict);
@@ -1012,15 +1241,15 @@ namespace MaxVerse.API.Migrations
                     b.Navigation("ParentCategory");
                 });
 
-            modelBuilder.Entity("MaxVerse.API.Models.Product.ProductConfiguration", b =>
+            modelBuilder.Entity("MaxVerse.API.Models.Products.ProductConfiguration", b =>
                 {
-                    b.HasOne("MaxVerse.API.Models.Product.ProductItem", "ProductItem")
+                    b.HasOne("MaxVerse.API.Models.Products.ProductItem", "ProductItem")
                         .WithMany("Configurations")
                         .HasForeignKey("ProductItemId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("MaxVerse.API.Models.Product.VariationOption", "VariationOption")
+                    b.HasOne("MaxVerse.API.Models.Products.VariationOption", "VariationOption")
                         .WithMany("ProductConfigurations")
                         .HasForeignKey("VariationOptionId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -1031,9 +1260,9 @@ namespace MaxVerse.API.Migrations
                     b.Navigation("VariationOption");
                 });
 
-            modelBuilder.Entity("MaxVerse.API.Models.Product.ProductImage", b =>
+            modelBuilder.Entity("MaxVerse.API.Models.Products.ProductImage", b =>
                 {
-                    b.HasOne("MaxVerse.API.Models.Product.ProductItem", "ProductItem")
+                    b.HasOne("MaxVerse.API.Models.Products.ProductItem", "ProductItem")
                         .WithMany("Images")
                         .HasForeignKey("ProductItemId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -1042,9 +1271,9 @@ namespace MaxVerse.API.Migrations
                     b.Navigation("ProductItem");
                 });
 
-            modelBuilder.Entity("MaxVerse.API.Models.Product.ProductItem", b =>
+            modelBuilder.Entity("MaxVerse.API.Models.Products.ProductItem", b =>
                 {
-                    b.HasOne("MaxVerse.API.Models.Product.Product", "Product")
+                    b.HasOne("MaxVerse.API.Models.Products.Product", "Product")
                         .WithMany("ProductItems")
                         .HasForeignKey("ProductId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -1053,9 +1282,9 @@ namespace MaxVerse.API.Migrations
                     b.Navigation("Product");
                 });
 
-            modelBuilder.Entity("MaxVerse.API.Models.Product.Variation", b =>
+            modelBuilder.Entity("MaxVerse.API.Models.Products.Variation", b =>
                 {
-                    b.HasOne("MaxVerse.API.Models.Product.ProductCategory", "Category")
+                    b.HasOne("MaxVerse.API.Models.Products.ProductCategory", "Category")
                         .WithMany("Variations")
                         .HasForeignKey("CategoryId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -1064,15 +1293,118 @@ namespace MaxVerse.API.Migrations
                     b.Navigation("Category");
                 });
 
-            modelBuilder.Entity("MaxVerse.API.Models.Product.VariationOption", b =>
+            modelBuilder.Entity("MaxVerse.API.Models.Products.VariationOption", b =>
                 {
-                    b.HasOne("MaxVerse.API.Models.Product.Variation", "Variation")
+                    b.HasOne("MaxVerse.API.Models.Products.Variation", "Variation")
                         .WithMany("Options")
                         .HasForeignKey("VariationId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.Navigation("Variation");
+                });
+
+            modelBuilder.Entity("MaxVerse.API.Models.Promotions.PromotionBrand", b =>
+                {
+                    b.HasOne("MaxVerse.API.Models.Products.Brand", "Brand")
+                        .WithMany("PromotionBrands")
+                        .HasForeignKey("BrandId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("MaxVerse.API.Models.Promotions.Promotion", "Promotion")
+                        .WithMany("PromotionBrands")
+                        .HasForeignKey("PromotionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Brand");
+
+                    b.Navigation("Promotion");
+                });
+
+            modelBuilder.Entity("MaxVerse.API.Models.Promotions.PromotionCategory", b =>
+                {
+                    b.HasOne("MaxVerse.API.Models.Products.ProductCategory", "Category")
+                        .WithMany("PromotionCategories")
+                        .HasForeignKey("CategoryId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("MaxVerse.API.Models.Promotions.Promotion", "Promotion")
+                        .WithMany("PromotionCategories")
+                        .HasForeignKey("PromotionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Category");
+
+                    b.Navigation("Promotion");
+                });
+
+            modelBuilder.Entity("MaxVerse.API.Models.Promotions.PromotionProduct", b =>
+                {
+                    b.HasOne("MaxVerse.API.Models.Products.Product", "Product")
+                        .WithMany("PromotionProducts")
+                        .HasForeignKey("ProductId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("MaxVerse.API.Models.Promotions.Promotion", "Promotion")
+                        .WithMany("PromotionProducts")
+                        .HasForeignKey("PromotionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Product");
+
+                    b.Navigation("Promotion");
+                });
+
+            modelBuilder.Entity("MaxVerse.API.Models.Promotions.UserVoucher", b =>
+                {
+                    b.HasOne("MaxVerse.API.Models.Users.User", "User")
+                        .WithMany("UserVouchers")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("MaxVerse.API.Models.Promotions.Voucher", "Voucher")
+                        .WithMany("UserVouchers")
+                        .HasForeignKey("VoucherId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
+
+                    b.Navigation("Voucher");
+                });
+
+            modelBuilder.Entity("MaxVerse.API.Models.Promotions.VoucherUsage", b =>
+                {
+                    b.HasOne("MaxVerse.API.Models.Orders.ShopOrder", "Order")
+                        .WithMany()
+                        .HasForeignKey("OrderId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("MaxVerse.API.Models.Users.User", "User")
+                        .WithMany("VoucherUsages")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("MaxVerse.API.Models.Promotions.Voucher", "Voucher")
+                        .WithMany("VoucherUsages")
+                        .HasForeignKey("VoucherId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Order");
+
+                    b.Navigation("User");
+
+                    b.Navigation("Voucher");
                 });
 
             modelBuilder.Entity("MaxVerse.API.Models.Users.Address", b =>
@@ -1132,70 +1464,94 @@ namespace MaxVerse.API.Migrations
                     b.Navigation("Addresses");
                 });
 
-            modelBuilder.Entity("MaxVerse.API.Models.Order.OrderStatus", b =>
+            modelBuilder.Entity("MaxVerse.API.Models.Orders.OrderStatus", b =>
                 {
                     b.Navigation("Orders");
                 });
 
-            modelBuilder.Entity("MaxVerse.API.Models.Order.ShippingMethod", b =>
+            modelBuilder.Entity("MaxVerse.API.Models.Orders.ShippingMethod", b =>
                 {
                     b.Navigation("Orders");
                 });
 
-            modelBuilder.Entity("MaxVerse.API.Models.Order.ShopOrder", b =>
+            modelBuilder.Entity("MaxVerse.API.Models.Orders.ShopOrder", b =>
                 {
                     b.Navigation("OrderLines");
                 });
 
-            modelBuilder.Entity("MaxVerse.API.Models.Order.ShoppingCart", b =>
+            modelBuilder.Entity("MaxVerse.API.Models.Orders.ShoppingCart", b =>
                 {
                     b.Navigation("Items");
                 });
 
-            modelBuilder.Entity("MaxVerse.API.Models.Payment.PaymentType", b =>
+            modelBuilder.Entity("MaxVerse.API.Models.Payments.PaymentType", b =>
                 {
                     b.Navigation("PaymentMethods");
                 });
 
-            modelBuilder.Entity("MaxVerse.API.Models.Payment.UserPaymentMethod", b =>
+            modelBuilder.Entity("MaxVerse.API.Models.Payments.UserPaymentMethod", b =>
                 {
                     b.Navigation("Orders");
                 });
 
-            modelBuilder.Entity("MaxVerse.API.Models.Product.Brand", b =>
+            modelBuilder.Entity("MaxVerse.API.Models.Products.Brand", b =>
                 {
                     b.Navigation("Products");
+
+                    b.Navigation("PromotionBrands");
                 });
 
-            modelBuilder.Entity("MaxVerse.API.Models.Product.Product", b =>
+            modelBuilder.Entity("MaxVerse.API.Models.Products.Product", b =>
                 {
                     b.Navigation("ProductItems");
+
+                    b.Navigation("PromotionProducts");
                 });
 
-            modelBuilder.Entity("MaxVerse.API.Models.Product.ProductCategory", b =>
+            modelBuilder.Entity("MaxVerse.API.Models.Products.ProductCategory", b =>
                 {
                     b.Navigation("Children");
 
                     b.Navigation("Products");
 
+                    b.Navigation("PromotionCategories");
+
                     b.Navigation("Variations");
                 });
 
-            modelBuilder.Entity("MaxVerse.API.Models.Product.ProductItem", b =>
+            modelBuilder.Entity("MaxVerse.API.Models.Products.ProductItem", b =>
                 {
                     b.Navigation("Configurations");
 
                     b.Navigation("Images");
                 });
 
-            modelBuilder.Entity("MaxVerse.API.Models.Product.Variation", b =>
+            modelBuilder.Entity("MaxVerse.API.Models.Products.Variation", b =>
                 {
                     b.Navigation("Options");
                 });
 
-            modelBuilder.Entity("MaxVerse.API.Models.Product.VariationOption", b =>
+            modelBuilder.Entity("MaxVerse.API.Models.Products.VariationOption", b =>
                 {
                     b.Navigation("ProductConfigurations");
+                });
+
+            modelBuilder.Entity("MaxVerse.API.Models.Promotions.Promotion", b =>
+                {
+                    b.Navigation("PromotionBrands");
+
+                    b.Navigation("PromotionCategories");
+
+                    b.Navigation("PromotionProducts");
+                });
+
+            modelBuilder.Entity("MaxVerse.API.Models.Promotions.Voucher", b =>
+                {
+                    b.Navigation("Orders");
+
+                    b.Navigation("UserVouchers");
+
+                    b.Navigation("VoucherUsages");
                 });
 
             modelBuilder.Entity("MaxVerse.API.Models.Users.Address", b =>
@@ -1223,6 +1579,10 @@ namespace MaxVerse.API.Migrations
                     b.Navigation("ShoppingCart");
 
                     b.Navigation("UserAddresses");
+
+                    b.Navigation("UserVouchers");
+
+                    b.Navigation("VoucherUsages");
                 });
 #pragma warning restore 612, 618
         }

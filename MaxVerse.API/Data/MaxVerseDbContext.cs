@@ -1,9 +1,10 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using MaxVerse.API.Models.Common;
 using MaxVerse.API.Models.Users;
-using MaxVerse.API.Models.Payment;
-using MaxVerse.API.Models.Product;
-using MaxVerse.API.Models.Order;
+using MaxVerse.API.Models.Payments;
+using MaxVerse.API.Models.Products;
+using MaxVerse.API.Models.Orders;
+using MaxVerse.API.Models.Promotions;
 
 
 namespace MaxVerse.API.Data;
@@ -64,6 +65,24 @@ public class MaxVerseDbContext : DbContext
 
     #endregion
 
+    #region Promotions
+
+    public DbSet<Promotion> Promotions => Set<Promotion>();
+
+    public DbSet<PromotionBrand> PromotionBrands => Set<PromotionBrand>();
+
+    public DbSet<PromotionCategory> PromotionCategories => Set<PromotionCategory>();
+
+    public DbSet<PromotionProduct> PromotionProducts => Set<PromotionProduct>();
+
+    public DbSet<Voucher> Vouchers => Set<Voucher>();
+
+    public DbSet<UserVoucher> UserVouchers => Set<UserVoucher>();
+
+    public DbSet<VoucherUsage> VoucherUsages => Set<VoucherUsage>();
+
+    #endregion
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
@@ -117,6 +136,33 @@ public class MaxVerseDbContext : DbContext
             {
                 x.ProductItemId,
                 x.VariationOptionId
+            });
+        modelBuilder.Entity<PromotionBrand>()
+    .HasKey(x => new
+    {
+        x.PromotionId,
+        x.BrandId
+    });
+
+        modelBuilder.Entity<PromotionCategory>()
+            .HasKey(x => new
+            {
+                x.PromotionId,
+                x.CategoryId
+            });
+
+        modelBuilder.Entity<PromotionProduct>()
+            .HasKey(x => new
+            {
+                x.PromotionId,
+                x.ProductId
+            });
+
+        modelBuilder.Entity<UserVoucher>()
+            .HasKey(x => new
+            {
+                x.UserId,
+                x.VoucherId
             });
 
         //-------------------------------------------------
@@ -239,6 +285,26 @@ public class MaxVerseDbContext : DbContext
             .Property(x => x.TotalAmount)
             .HasPrecision(18, 2);
 
+        modelBuilder.Entity<Promotion>()
+            .Property(x => x.DiscountValue)
+            .HasPrecision(18, 2);
+
+        modelBuilder.Entity<Voucher>()
+            .Property(x => x.DiscountValue)
+            .HasPrecision(18, 2);
+
+        modelBuilder.Entity<Voucher>()
+            .Property(x => x.MinimumOrderAmount)
+            .HasPrecision(18, 2);
+
+        modelBuilder.Entity<Voucher>()
+            .Property(x => x.MaximumDiscount)
+            .HasPrecision(18, 2);
+
+        modelBuilder.Entity<VoucherUsage>()
+            .Property(x => x.DiscountAmount)
+            .HasPrecision(18, 2);
+
         //-------------------------------------------------
         // Unique Index
         //-------------------------------------------------
@@ -266,5 +332,105 @@ public class MaxVerseDbContext : DbContext
         modelBuilder.Entity<OrderStatus>()
             .HasIndex(x => x.Status)
             .IsUnique();
+
+        modelBuilder.Entity<Voucher>()
+            .HasIndex(x => x.Code)
+            .IsUnique();
+
+        //-------------------------------------------------
+        // Promotion ↔ Brand
+        //-------------------------------------------------
+
+        modelBuilder.Entity<PromotionBrand>()
+            .HasOne(x => x.Promotion)
+            .WithMany(x => x.PromotionBrands)
+            .HasForeignKey(x => x.PromotionId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        modelBuilder.Entity<PromotionBrand>()
+            .HasOne(x => x.Brand)
+            .WithMany(x => x.PromotionBrands)
+            .HasForeignKey(x => x.BrandId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        //-------------------------------------------------
+        // Promotion ↔ Category
+        //-------------------------------------------------
+
+        modelBuilder.Entity<PromotionCategory>()
+            .HasOne(x => x.Promotion)
+            .WithMany(x => x.PromotionCategories)
+            .HasForeignKey(x => x.PromotionId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        modelBuilder.Entity<PromotionCategory>()
+            .HasOne(x => x.Category)
+            .WithMany(x => x.PromotionCategories)
+            .HasForeignKey(x => x.CategoryId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        //-------------------------------------------------
+        // Promotion ↔ Product
+        //-------------------------------------------------
+
+        modelBuilder.Entity<PromotionProduct>()
+            .HasOne(x => x.Promotion)
+            .WithMany(x => x.PromotionProducts)
+            .HasForeignKey(x => x.PromotionId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        modelBuilder.Entity<PromotionProduct>()
+            .HasOne(x => x.Product)
+            .WithMany(x => x.PromotionProducts)
+            .HasForeignKey(x => x.ProductId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        //-------------------------------------------------
+        // UserVoucher
+        //-------------------------------------------------
+
+        modelBuilder.Entity<UserVoucher>()
+            .HasOne(x => x.User)
+            .WithMany(x => x.UserVouchers)
+            .HasForeignKey(x => x.UserId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        modelBuilder.Entity<UserVoucher>()
+            .HasOne(x => x.Voucher)
+            .WithMany(x => x.UserVouchers)
+            .HasForeignKey(x => x.VoucherId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        //-------------------------------------------------
+        // VoucherUsage
+        //-------------------------------------------------
+
+        modelBuilder.Entity<VoucherUsage>()
+            .HasOne(x => x.User)
+            .WithMany(x => x.VoucherUsages)
+            .HasForeignKey(x => x.UserId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        modelBuilder.Entity<VoucherUsage>()
+            .HasOne(x => x.Voucher)
+            .WithMany(x => x.VoucherUsages)
+            .HasForeignKey(x => x.VoucherId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        modelBuilder.Entity<VoucherUsage>()
+            .HasOne(x => x.Order)
+            .WithMany()
+            .HasForeignKey(x => x.OrderId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        //-------------------------------------------------
+        // ShopOrder ↔ Voucher
+        //-------------------------------------------------
+
+        modelBuilder.Entity<ShopOrder>()
+            .HasOne(x => x.Voucher)
+            .WithMany(x => x.Orders)
+            .HasForeignKey(x => x.VoucherId)
+            .OnDelete(DeleteBehavior.SetNull);
     }
 }

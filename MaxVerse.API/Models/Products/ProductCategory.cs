@@ -1,8 +1,9 @@
 ﻿using MaxVerse.API.Models.Base;
+using MaxVerse.API.Models.Promotions;
 using System.ComponentModel.DataAnnotations;
 using static Microsoft.EntityFrameworkCore.DbLoggerCategory.Model;
 
-namespace MaxVerse.API.Models.Product;
+namespace MaxVerse.API.Models.Products;
 
 public class ProductCategory : BaseEntity
 {
@@ -22,4 +23,6 @@ public class ProductCategory : BaseEntity
 
     public ICollection<Variation> Variations { get; set; }
         = new List<Variation>();
+    public ICollection<PromotionCategory> PromotionCategories { get; set; }
+    = new List<PromotionCategory>();
 }

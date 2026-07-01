@@ -1,6 +1,6 @@
 ﻿using MaxVerse.API.Models.Base;
 using MaxVerse.API.Models.Common;
-using MaxVerse.API.Models.Order;
+using MaxVerse.API.Models.Orders;
 using System.ComponentModel.DataAnnotations;
 
 namespace MaxVerse.API.Models.Users;

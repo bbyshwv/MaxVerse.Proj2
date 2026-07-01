@@ -1,7 +1,8 @@
 ﻿using MaxVerse.API.Models.Base;
-using MaxVerse.API.Models.Order;
-using MaxVerse.API.Models.Payment;
+using MaxVerse.API.Models.Orders;
+using MaxVerse.API.Models.Payments;
 using System.ComponentModel.DataAnnotations;
+using MaxVerse.API.Models.Promotions;
 
 namespace MaxVerse.API.Models.Users;
 
@@ -45,4 +46,9 @@ public class User : BaseEntity
         = new List<UserReview>();
     public ICollection<RefreshToken> RefreshTokens { get; set; }
     = new List<RefreshToken>();
+    public ICollection<UserVoucher> UserVouchers { get; set; }
+    = new List<UserVoucher>();
+
+    public ICollection<VoucherUsage> VoucherUsages { get; set; }
+        = new List<VoucherUsage>();
 }

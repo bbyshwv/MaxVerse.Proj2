@@ -1,7 +1,8 @@
 ﻿using MaxVerse.API.Models.Base;
 using System.ComponentModel.DataAnnotations;
+using MaxVerse.API.Models.Promotions;
 
-namespace MaxVerse.API.Models.Product;
+namespace MaxVerse.API.Models.Products;
 
 public class Brand : BaseEntity
 {
@@ -15,4 +16,6 @@ public class Brand : BaseEntity
 
     public ICollection<Product> Products { get; set; }
         = new List<Product>();
+    public ICollection<PromotionBrand> PromotionBrands { get; set; }
+    = new List<PromotionBrand>();
 }

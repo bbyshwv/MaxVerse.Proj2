@@ -1,8 +1,8 @@
 ﻿using MaxVerse.API.Models.Base;
 using MaxVerse.API.Models.Users;
-using MaxVerse.API.Models.Order;
+using MaxVerse.API.Models.Orders;
 
-namespace MaxVerse.API.Models.Payment;
+namespace MaxVerse.API.Models.Payments;
 
 public class UserPaymentMethod : BaseEntity
 {
